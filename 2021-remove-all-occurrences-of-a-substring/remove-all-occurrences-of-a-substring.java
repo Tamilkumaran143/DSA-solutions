@@ -13,6 +13,7 @@ class Solution {
                     if(stack.get(stack.size()-part.length()+i)!=part.charAt(i))
                     {
                         found=false;
+                        break;
                         
                     }
                 }
