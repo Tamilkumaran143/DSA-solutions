@@ -13,11 +13,15 @@ class Solution {
             }
         }
         StringBuilder ans=new StringBuilder();
-        while(!stack.isEmpty())
+        // while(!stack.isEmpty())
+        // {
+        //     ans.append(stack.pop());
+        // }
+        // ans.reverse();
+        for(char ch:stack)
         {
-            ans.append(stack.pop());
+            ans.append(ch);
         }
-        ans.reverse();
         return ans.toString();
     }
 }
