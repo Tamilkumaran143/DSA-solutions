@@ -1,39 +1,41 @@
 class Solution {
-    public int[] asteroidCollision(int[] asteroids) {
+    public int[] asteroidCollision(int[] num) {
         Stack<Integer>stack=new Stack<>();
-        for(int num:asteroids)
+        for(int i=0;i<num.length;i++)
         {
-            boolean fou=true;
-            while(!stack.isEmpty()&&stack.peek()>0&&num<0)
+            boolean found=true;
+            while(!stack.isEmpty()&&num[stack.peek()]>0&&num[i]<0)
             {
-                if(stack.peek()<Math.abs(num))
+                if(num[stack.peek()]<Math.abs(num[i]))
                 {
                     stack.pop();
-                    fou=true;
+                    found=true;
                 }
-                else if(stack.peek()==Math.abs(num))
+                else if(num[stack.peek()]==Math.abs(num[i]))
                 {
                     stack.pop();
-                    fou=false;
+                    found=false;
                     break;
                 }
                 else
                 {
-                    fou=false;
+                    found=false;
                     break;
+
                 }
             }
-            if(fou)
+            if(found)
             {
-                stack.push(num);
+                stack.push(i);
             }
         }
-         int[] result = new int[stack.size()];
-
-        for (int i = 0; i < stack.size(); i++) {
-            result[i] = stack.get(i);
-        }
-
-        return result;
+            int []arr=new int[stack.size()];
+            int j=0;
+            for(int i:stack)
+            {
+                arr[j++]=num[i];
+            }
+         return arr;
+        
     }
 }
